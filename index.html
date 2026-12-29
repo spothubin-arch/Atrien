@@ -696,6 +696,22 @@ main > section[id], .footer{scroll-margin-top:calc(var(--bar-height) + 6px)}
   #atrein-reveal .ar-strip .product-link{display:block;width:fit-content;margin-top:4px}
 }
 #atrein-reveal .ar-strip .product-link{white-space:nowrap;color:var(--ar-gold);text-decoration:underline;text-underline-offset:3px}
+.modalbox{max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain}
+.modalbox h3{margin-bottom:16px}
+.modalbox .contact-note{font-size:12px;line-height:1.5;color:#465765}
+.modalbox .contact-note a{text-decoration:underline}
+#leadForm button{cursor:pointer}
+#leadForm button:disabled{opacity:.68;cursor:wait}
+#contact-result{font-size:15px;line-height:1.5;color:#183d33}
+#contact-result:empty{margin:0}
+#contact-result.error{color:#923112}
+@media(max-width:600px){
+  .modal{padding:12px}
+  .modalbox{padding:22px 18px}
+  .modalbox h3{font-size:25px;padding-right:18px}
+  .modalbox input,.modalbox textarea,.modalbox select{font-size:16px;padding:10px}
+  .modalbox select{max-width:100%}
+}
 </style>
 <noscript><style>
 .topbar .menu,.cap-action,#atrein-reveal .ar-stage,#atrein-reveal .ar-restart,#contact button,.orbit .core .phone-only{display:none}
@@ -1063,8 +1079,32 @@ main > section[id], .footer{scroll-margin-top:calc(var(--bar-height) + 6px)}
     <p>© <span id="year"></span> ATREIN. All rights reserved.</p>
   </div>
 </footer>
-<div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modalbox"><button class="close" onclick="closeModal()" aria-label="Close">×</button><div class="eyebrow">Let's talk</div><h3 id="modalTitle">Tell us what you're trying to solve.</h3><form id="leadForm"><label for="lead-name">Your name</label><input id="lead-name" required name="name" placeholder="Name"><label for="lead-email">Work email</label><input id="lead-email" required type="email" name="email" placeholder="you@company.com"><label for="lead-company">Company</label><input id="lead-company" name="company" placeholder="Company name"><label for="lead-interest">What are you looking to achieve?</label><select id="lead-interest" name="interest"><option>AI engineering / intelligent workflows</option><option>Forward deployed engineering</option><option>Quality and AI assurance</option><option>ATREIN API Intelligence — API testing / API Time Machine</option><option>Explore an opportunity</option></select><label for="lead-message">A little context</label><textarea id="lead-message" name="message" placeholder="Describe the business problem or opportunity..."></textarea><button class="btn primary" style="margin-top:16px;cursor:pointer" type="submit">Prepare email ↗</button><p class="small">This opens your email app. Review the message there and send it to hello@atrein.com.</p></form></div></div>
-<script>document.getElementById('year').textContent=new Date().getFullYear();function openModal(){document.getElementById('contactModal').classList.add('open')}function closeModal(){document.getElementById('contactModal').classList.remove('open')}document.getElementById('contactModal').addEventListener('click',e=>{if(e.target.id==='contactModal')closeModal()});document.getElementById('leadForm').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);const body=[`Name: ${d.get('name')}`,`Email: ${d.get('email')}`,`Company: ${d.get('company')}`,`Interest: ${d.get('interest')}`,`Context: ${d.get('message')}`].join('\n');window.location.href='mailto:hello@atrein.com?subject='+encodeURIComponent('ATREIN enquiry — '+d.get('interest'))+'&body='+encodeURIComponent(body);});
+<div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modalbox">
+    <button type="button" class="close" onclick="closeModal()" aria-label="Close">×</button>
+    <div class="eyebrow">Let's talk</div>
+    <h3 id="modalTitle">Tell us what you're trying to solve.</h3>
+    <form id="leadForm" method="post" action="/api/enquiries">
+      <label for="lead-name">Your name</label>
+      <input id="lead-name" required name="name" maxlength="120" autocomplete="name" placeholder="Name">
+      <label for="lead-email">Work email</label>
+      <input id="lead-email" required type="email" name="email" maxlength="254" autocomplete="email" placeholder="you@company.com">
+      <label for="lead-company">Company</label>
+      <input id="lead-company" name="company" maxlength="160" autocomplete="organization" placeholder="Company name">
+      <label for="lead-interest">What are you looking to achieve?</label>
+      <select id="lead-interest" name="interest"><option>AI engineering / intelligent workflows</option><option>Forward deployed engineering</option><option>Quality and AI assurance</option><option>ATREIN API Intelligence — API testing / API Time Machine</option><option>Explore an opportunity</option></select>
+      <label for="lead-message">A little context</label>
+      <textarea id="lead-message" name="message" maxlength="4000" placeholder="Describe the business problem or opportunity..."></textarea>
+      <div hidden><input tabindex="-1" autocomplete="off" name="website" aria-label="Leave blank"></div>
+      <p class="contact-note">ATREIN will store these details to respond to your enquiry. Please leave out passwords and sensitive information.</p>
+      <button class="btn primary" type="submit">Send enquiry ↗</button>
+    </form>
+    <p id="contact-result" role="status" tabindex="-1" aria-live="polite"></p>
+    <p class="contact-note">Prefer email? <a href="mailto:hello@atrein.com">hello@atrein.com</a></p>
+  </div>
+</div>
+<script src="/contact.js" defer></script>
+<script>document.getElementById('year').textContent=new Date().getFullYear();
 const menu = document.querySelector('.menu');
 const mainNav = document.querySelector('#main-nav');
 function setMenuOpen(open) {
@@ -1367,5 +1407,3 @@ orbitControl.addEventListener('click', () => {
 </script>
 
 </body></html>
-
-
