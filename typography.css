@@ -67,6 +67,8 @@ p {text-wrap:pretty}
 .section-intro {color:#475660}
 .section-head {grid-template-columns:minmax(0, 1fr) minmax(0, 1.25fr);align-items:center}
 .section-head .section-intro {align-self:center;margin:0}
+#demonstrations .section-head {display:block;margin-bottom:28px}
+.demo-note {margin:16px 0 0;font-size:11px;line-height:1.6;color:#b9c4ca}
 .cap-toggle, .case h3, .demo h3, .modalbox h3 {
   font:700 var(--subhead-size)/1.3 var(--sans);
   letter-spacing:-.015em;
