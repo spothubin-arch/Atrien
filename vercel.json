@@ -1,4 +1,21 @@
 {
   "buildCommand": "npm run build",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:section(services|api-intelligence|forward-deployed-engineering|ai-engineering|quality-ai-assurance)/index.html",
+      "destination": "/:section/",
+      "permanent": true
+    },
+    {
+      "source": "/:section((?:services|api-intelligence|forward-deployed-engineering|ai-engineering|quality-ai-assurance)$)",
+      "destination": "/:section/",
+      "permanent": true
+    }
+  ]
 }

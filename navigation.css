@@ -42,4 +42,6 @@
 
 @media(max-width:700px){.footer-nav{flex-wrap:wrap;gap:8px 18px;font-size:13px}}
 @media(min-width:701px) and (max-width:850px){.footer-nav{font-size:12px;gap:10px}}
-
+.division-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px;font-size:13px}
+.division-links a:hover,.division-links a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:700px){.division-links{align-items:flex-start;flex-direction:column;gap:0}.division-links a{padding:8px 0}}

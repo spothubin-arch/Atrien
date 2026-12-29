@@ -5,7 +5,8 @@ import { schema } from '../lib/enquiries.js';
 // Only ship public assets. The root api/ folder is handled separately by Vercel.
 await mkdir('dist', { recursive:true });
 for (const file of ['index.html','contact.js','favicon.svg','guide.css','logo.png','navigation.css',
-  'navigation.js','robots.txt','share.png','sitemap.xml']) await copyFile(file, 'dist/' + file);
+  'navigation.js','robots.txt','share.png','sitemap.xml',
+  'googleb55fa6164f6ad082.html']) await copyFile(file, 'dist/' + file);
 for (const page of ['ai-engineering','api-intelligence','forward-deployed-engineering','quality-ai-assurance','services']) {
   await mkdir('dist/' + page, { recursive:true });
   for (const file of ['index.html','share.png']) await copyFile(page+'/'+file, 'dist/'+page+'/'+file);
