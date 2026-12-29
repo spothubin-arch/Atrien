@@ -1,0 +1,135 @@
+/* Self-hosted Latin variable fonts. License files are distributed in fonts/. */
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/inter.woff2") format("woff2");
+}
+@font-face {
+  font-family: Manrope;
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("fonts/manrope.woff2") format("woff2");
+}
+:root {
+  --sans: Inter, "Segoe UI", Arial, sans-serif;
+  --body: Manrope, "Segoe UI", Arial, sans-serif;
+  --title-size: clamp(32px, 3.15vw, 40px);
+  --section-size: clamp(26px, 2.45vw, 32px);
+  --subhead-size: clamp(21px, 2.05vw, 26px);
+  --lead-size: clamp(16px, 1.5vw, 18px);
+}
+body {font-family:var(--sans)}
+p, .case li, .cap-content ul {font-family:var(--body)}
+p {text-wrap:pretty}
+.hero h1, .banner h1 {
+  font:700 var(--title-size)/1.25 var(--sans);
+  letter-spacing:-.018em;
+  text-wrap:balance;
+}
+.hero h1 {margin:0}
+.hero h1 em {color:#dfb585;white-space:nowrap}
+.hero-subhead {
+  font:700 var(--subhead-size)/1.3 var(--sans);
+  letter-spacing:-.018em;
+  margin-top:8px;
+  color:#f7f5ef;
+}
+.hero p.desktop-only, .banner p {
+  font-size:var(--lead-size);
+  line-height:1.6;
+  color:#d4dee5;
+  letter-spacing:-.01em;
+}
+.hero p.desktop-only {margin:24px 0 0;max-width:54ch}
+.hero .actions {margin-top:34px}
+.btn, .next a, #atrein-reveal .ar-pilot {
+  font:700 14px/1.35 var(--sans);
+  letter-spacing:.005em;
+  text-transform:uppercase;
+  border-radius:8px;
+}
+.btn, .next a {padding:15px 23px;min-height:50px;transition-property:background-color,color,border-color}
+.navcta {font-weight:650;letter-spacing:.035em;border-radius:8px}
+.section h2, .statement, .cta h2, .example h2, .answer-grid h2, .next h2, .directory h2 {
+  font:700 var(--section-size)/1.28 var(--sans);
+  letter-spacing:-.018em;
+  text-wrap:balance;
+}
+.statement {font-size:var(--title-size);max-width:42ch}
+.eyebrow, .demo .kicker, .use .tag {font-size:12px;font-weight:700;letter-spacing:.105em}
+.section-intro, #capabilities .section-intro, .cta p, .example p, .svc-product p {
+  font-size:var(--lead-size);
+  line-height:1.65;
+}
+.section-intro {color:#475660}
+.section-head {grid-template-columns:minmax(0, 1fr) minmax(0, 1.25fr);align-items:center}
+.section-head .section-intro {align-self:center;margin:0}
+.cap-toggle, .case h3, .demo h3, .modalbox h3 {
+  font:700 var(--subhead-size)/1.3 var(--sans);
+  letter-spacing:-.015em;
+}
+.step h3, .use h3, .eng h3, .cap-content h4 {
+  font:680 20px/1.35 var(--sans);
+  letter-spacing:-.01em;
+}
+.step p, .use p, .eng p, .demo p, .cap-content p, .industry-example p {
+  font:400 16px/1.65 var(--body);
+}
+.use p, .eng p {color:#45545f}
+.cap-content ul {font-size:15px}
+.eng strong, .chip {font-size:13px}
+.eng strong {color:#77532e}
+.cta .btn {white-space:nowrap}
+.modalbox label {font-size:13px;font-weight:600}
+.modalbox input, .modalbox select, .modalbox textarea {font-size:16px}
+.answers summary, .directory .answers summary, .related a {
+  font:630 clamp(17px,1.5vw,20px)/1.4 var(--sans);
+  letter-spacing:-.01em;
+}
+.division .strap {font:500 18px/1.6 var(--body)}
+.catalog-panel .catalog-title {font:670 clamp(16px,1.45vw,20px)/1.35 var(--sans)}
+.catalog-title span {vertical-align:baseline}
+#atrein-reveal .ar-scene {--ar-font:var(--sans)}
+#atrein-reveal .ar-scene h2, #atrein-reveal .ar-scene h3, #atrein-reveal .ar-tag {
+  font-family:var(--sans);
+  font-weight:700;
+  letter-spacing:-.018em;
+  line-height:1.24;
+}
+#atrein-reveal .ar-opening h2 {font-size:clamp(29px,6.8cqi,40px)}
+#atrein-reveal .ar-tag {font-size:clamp(19px,4.5cqi,26px);text-wrap:balance}
+#atrein-reveal .ar-heading {font-size:clamp(21px,6.6cqi,40px)}
+#atrein-reveal .ar-summary h3 {font-size:clamp(18px,3.7cqi,24px)}
+#atrein-reveal .ar-scene button {font-family:var(--sans)}
+#atrein-reveal .ar-pilot {font-size:13px}
+@media (min-width:851px) and (max-width:1130px) {
+  .hero .btn {font-size:12px;padding-inline:14px}
+  .hero .actions {gap:10px}
+  .hero-subhead {font-size:21px}
+  .step h3,.eng h3 {font-size:18px}
+}
+@media (min-width:851px) and (max-width:960px) {
+  .hero .primary .desktop-only {display:none}
+  .hero .primary .phone-only {display:inline}
+  .hero h1 em {display:block}
+}
+@media (max-width:850px) {
+  .section-head {grid-template-columns:1fr}
+  .related a {font-size:18px}
+}
+@media (max-width:700px) {
+  :root {--title-size:clamp(28px,8vw,34px)}
+  .hero h1 {font-size:clamp(25px,8.65cqi,37px);line-height:1.16;letter-spacing:-.025em}
+  .hero-subhead {display:none}
+  .hero p.phone-only {font-size:16px;max-width:380px;line-height:1.6}
+  .hero .actions {margin-top:23px;gap:4cqi}
+  .hero .btn {font-size:clamp(12px,3.2cqi,13px);font-weight:700;letter-spacing:0}
+  .hero .btn.primary {padding-inline:3.6cqi}
+  .btn, .next a {font-size:13px}
+  .step h3,.use h3,.eng h3,.cap-content h4 {font-size:19px}
+  .modalbox h3 {font-size:22px}
+  .directory .divisions a {font-size:14px}
+}
