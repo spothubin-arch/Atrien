@@ -8,12 +8,12 @@
       "permanent": true
     },
     {
-      "source": "/:section(services|api-intelligence|forward-deployed-engineering|ai-engineering|quality-ai-assurance)/index.html",
+      "source": "/:section(services|api-intelligence|forward-deployed-engineering|ai-engineering|quality-ai-assurance|workflow-automation|enterprise-ai-assistants|application-integration|api-test-automation|ai-evaluation|legacy-modernisation|testing-api-business-rules|testing-ai-policy-answers)/index.html",
       "destination": "/:section/",
       "permanent": true
     },
     {
-      "source": "/:section((?:services|api-intelligence|forward-deployed-engineering|ai-engineering|quality-ai-assurance)$)",
+      "source": "/:section((?:services|api-intelligence|forward-deployed-engineering|ai-engineering|quality-ai-assurance|workflow-automation|enterprise-ai-assistants|application-integration|api-test-automation|ai-evaluation|legacy-modernisation|testing-api-business-rules|testing-ai-policy-answers)$)",
       "destination": "/:section/",
       "permanent": true
     }
