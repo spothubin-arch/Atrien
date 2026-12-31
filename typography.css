@@ -45,7 +45,7 @@ p {text-wrap:pretty}
 }
 .hero p.desktop-only {margin:24px 0 0;max-width:54ch}
 .hero .actions {margin-top:34px}
-.btn, .next a, #atrein-reveal .ar-pilot {
+.btn, .next a {
   font:700 14px/1.35 var(--sans);
   letter-spacing:.005em;
   text-transform:uppercase;
@@ -94,6 +94,7 @@ p {text-wrap:pretty}
 .division .strap {font:500 18px/1.6 var(--body)}
 .catalog-panel .catalog-title {font:670 clamp(16px,1.45vw,20px)/1.35 var(--sans)}
 .catalog-title span {vertical-align:baseline}
+.service-reference {text-decoration:underline;text-underline-offset:3px;color:#754922}
 #atrein-reveal .ar-scene {--ar-font:var(--sans)}
 #atrein-reveal .ar-scene h2, #atrein-reveal .ar-scene h3, #atrein-reveal .ar-tag {
   font-family:var(--sans);
@@ -106,7 +107,7 @@ p {text-wrap:pretty}
 #atrein-reveal .ar-heading {font-size:clamp(21px,6.6cqi,40px)}
 #atrein-reveal .ar-summary h3 {font-size:clamp(18px,3.7cqi,24px)}
 #atrein-reveal .ar-scene button {font-family:var(--sans)}
-#atrein-reveal .ar-pilot {font-size:13px}
+
 @media (min-width:851px) and (max-width:1130px) {
   .hero .btn {font-size:12px;padding-inline:14px}
   .hero .actions {gap:10px}

@@ -7,6 +7,33 @@ const defaultTitle = modalTitle.textContent;
 let submissionId;
 let returnTo;
 
+const interest = leadForm.elements.interest;
+const pilotOption = Array.from(interest.options).find(option => option.value.startsWith('ATREIN API Intelligence'));
+let previousInterest;
+
+function openPilot() {
+  if (!leadForm.hidden && !submitEnquiry.disabled) {
+    previousInterest = interest.value;
+    interest.value = pilotOption.value;
+    submissionId = undefined;
+    modalTitle.textContent = 'Discuss an API Intelligence pilot';
+  }
+  openModal();
+}
+document.getElementById('api-pilot').addEventListener('click', event => {
+  event.preventDefault();
+  openPilot();
+});
+if (location.hash === '#api-pilot') {
+  // Let the browser finish navigating to the fragment before focusing the form.
+  window.addEventListener('pageshow', () => requestAnimationFrame(() => {
+    history.replaceState(null, '', '#api-intelligence');
+    document.getElementById('api-intelligence').scrollIntoView({behavior:'instant'});
+    document.getElementById('api-pilot').focus({preventScroll:true});
+    openPilot();
+  }), {once:true});
+}
+
 function openModal() {
   returnTo = document.activeElement;
   contactModal.classList.add('open');
@@ -15,6 +42,11 @@ function openModal() {
 }
 function closeModal() {
   contactModal.classList.remove('open');
+  if (previousInterest !== undefined) {
+    if (!leadForm.hidden && interest.value === pilotOption.value) interest.value = previousInterest;
+    previousInterest = undefined;
+    modalTitle.textContent = defaultTitle;
+  }
   if (leadForm.hidden) {
     leadForm.hidden = false;
     modalTitle.textContent = defaultTitle;

@@ -175,6 +175,7 @@
           </div>
         </div>
       </div>
+      <a href="../api-intelligence/" aria-current="page">Product</a>
       <a href="../#industries">Industries</a>
       <a href="../#approach">Our approach</a>
       <a href="../#about">About</a>
@@ -186,9 +187,9 @@
   <section class="banner">
     <div class="wrap">
       <nav aria-label="Breadcrumb" class="crumb"><a href="../">Home</a><span aria-hidden="true">/</span><span aria-current="page">ATREIN API Intelligence</span></nav>
-      <div class="eyebrow">Product preview / In development</div>
+      <div class="eyebrow">An ATREIN product · In development</div>
       <h1>ATREIN API Intelligence</h1>
-      <p>ATREIN API Intelligence is a product in development for AI-assisted API testing. It is designed to read a business requirement, check the API specification, execute a test and compare the response with the expected outcome.</p>
+      <p>We’re building ATREIN API Intelligence to automate API testing for engineering and QA teams. It reads business requirements, checks the API specification and runs tests to see whether the results match what the business expects.</p>
       <a class="preview" href="../#api-intelligence">Watch the checkout simulation ↗</a>
     </div>
   </section>
@@ -202,10 +203,9 @@
       <div class="eyebrow">Simulated checkout</div>
       <h3>The $10 difference</h3>
       <ol>
-        <li><strong>Requirement</strong>Apply the SAVE10 coupon to a $100 order. Expect a final payment of $90.</li>
-        <li><strong>API specification</strong>Check the checkout operation, required request fields and expected response types.</li>
-        <li><strong>AI API Test Execution</strong>Run the checkout test. In the passing example, the expected and actual totals are both $90.</li>
-        <li><strong>API Trust Rules</strong>Compare the payment with the order. A separate failure example flags a $100 payment as a $10 overcharge.</li>
+        <li><strong>AI API Test Execution</strong>Read the discount requirement, check the API specification and run the checkout test. With SAVE10 applied, the $100 order correctly totals $90.</li>
+        <li><strong>API Trust Rules</strong>Compare the payment with the order total. The payment API reports success but charges $100. The rule flags the $10 difference.</li>
+        <li><strong>API Time Machine</strong>Replay the same checkout across two releases. Both calculate the correct order total, but the newer release loses the discount when it sends the payment.</li>
       </ol>
     </div>
   </section>
@@ -213,6 +213,7 @@
     <div class="wrap answer-grid">
       <div><div class="eyebrow">Questions and answers</div><h2>ATREIN API Intelligence</h2></div>
       <div class="answers">
+  <details><summary>How is the product different from ATREIN’s testing services?</summary><p>With our <a class="service-reference" href="../quality-ai-assurance/">quality and AI assurance services</a>, ATREIN engineers work with your team to plan and carry out testing. API Intelligence is the software we’re developing so your team can automate repeatable API checks.</p></details>
   <details><summary>What is API Time Machine?</summary><p>API Time Machine is the proposed replay capability in ATREIN API Intelligence. It compares a sanitised sequence of requests across releases in a controlled test environment to locate the first changed result.</p></details>
   <details><summary>How is journey replay different from testing a single endpoint?</summary><p>An endpoint test checks one operation. Journey replay checks how values move between operations. A discount can appear in the order response and disappear in a later payment request.</p></details>
   <details><summary>Does the website run tests against our APIs?</summary><p>No. The interactive demonstration uses a local checkout simulation. It does not connect to customer systems, send requests to a live AI model or execute real payments.</p></details>
@@ -220,7 +221,7 @@
 </div>
     </div>
   </section>
-  <section class="wrap next"><h2>Discuss an API testing pilot.</h2><a href="../#contact">Discuss a pilot ↗</a></section>
+  <section class="wrap next"><h2>Discuss an API testing pilot.</h2><a href="../#api-pilot">Discuss a pilot ↗</a></section>
   <nav class="related" aria-label="Related work"><div class="wrap">
     <a href="../forward-deployed-engineering/">Forward Deployed Engineering <span aria-hidden="true">↗</span></a>
     <a href="../ai-engineering/">AI &amp; Intelligent Systems <span aria-hidden="true">↗</span></a>

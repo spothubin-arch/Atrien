@@ -45,3 +45,13 @@
 .division-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px;font-size:13px}
 .division-links a:hover,.division-links a:focus-visible{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:700px){.division-links{align-items:flex-start;flex-direction:column;gap:0}.division-links a{padding:8px 0}}
+
+.topbar .nav>a[aria-current="page"]{color:#81502d;text-decoration:underline;text-underline-offset:6px}
+@media(min-width:1001px) and (max-width:1220px){
+  .topbar .nav{gap:18px;font-size:14px;letter-spacing:0}
+}
+@media(min-width:701px) and (max-width:850px){
+  .topbar .nav{gap:10px;font-size:12px}
+  .topbar .navcta{padding:0 8px;letter-spacing:0;font-size:10px}
+  .topbar .navcta span{display:none}
+}
